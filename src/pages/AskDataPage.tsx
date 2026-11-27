@@ -6,7 +6,6 @@ import { buildAskDataSummary } from "@/lib/askDataSummary";
 export default function AskDataPage() {
   const { filteredIncidents, filters, lastRefreshed, isLoading, error: dataError } = useData();
   const [question, setQuestion] = useState("");
-  const [accessCode, setAccessCode] = useState("");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const [result, setResult] = useState<{ answer: string; question: string; summary: ReturnType<typeof buildAskDataSummary>; usage?: { inputTokens: number; outputTokens: number } } | null>(null);
@@ -24,7 +23,7 @@ export default function AskDataPage() {
     setResult(null);
     try {
       const response = await fetch("/api/ask-data", {
-        method: "POST", headers: { "Content-Type": "application/json", "X-Ask-Data-Code": accessCode },
+        method: "POST", headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ question, summary }), signal: AbortSignal.timeout(60000),
       });
       if (!response.headers.get("content-type")?.includes("application/json")) throw new Error("Ask Data API is unavailable. Start the API server locally or deploy the API function.");
@@ -52,12 +51,7 @@ export default function AskDataPage() {
           minLength={3} maxLength={1000} required rows={4} disabled={busy}
           placeholder="Are calls going up or down in the 3rd district? Where are the highest-call locations?"
           className="w-full rounded-md border border-input bg-background p-3 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring" />
-        <div className="flex flex-col gap-3 sm:flex-row sm:items-end">
-          <label className="flex-1 text-xs font-medium" htmlFor="ask-access-code">Access code
-            <input id="ask-access-code" type="password" autoComplete="off" required maxLength={200}
-              value={accessCode} onChange={(event) => setAccessCode(event.target.value)}
-              className="mt-1 block w-full rounded-md border border-input bg-background px-3 py-2 text-sm" />
-          </label>
+        <div className="flex justify-end">
           <button type="submit" disabled={busy || isLoading || !!dataError || !summary?.totalCalls}
             className="inline-flex h-10 items-center justify-center gap-2 rounded-md bg-primary px-4 text-sm font-medium text-primary-foreground disabled:opacity-50">
             {busy ? <Loader2 className="h-4 w-4 animate-spin" /> : <Send className="h-4 w-4" />}{busy ? "Analyzing…" : "Ask"}

@@ -1,4 +1,3 @@
-import { createHash, timingSafeEqual } from "node:crypto";
 import { z } from "zod";
 
 const label = z.string().max(160);
@@ -62,14 +61,8 @@ export default async function askData(req, res, dependencies = {}) {
   const env = dependencies.env || process.env;
   const fetcher = dependencies.fetch || fetch;
   if (req.method !== "POST") return send(res, 405, { error: "Use POST to ask a question." });
-  if (!env.OPENAI_API_KEY || !env.ASK_DATA_ACCESS_CODE) {
-    return send(res, 503, { error: "Ask Data is not configured. Set OPENAI_API_KEY and ASK_DATA_ACCESS_CODE on the server." });
-  }
-  // A private code gates paid requests. Never put the API key or code in the frontend build.
-  const digest = (value) => createHash("sha256").update(value).digest();
-  const supplied = String(req.headers["x-ask-data-code"] || "");
-  if (!timingSafeEqual(digest(supplied), digest(env.ASK_DATA_ACCESS_CODE))) {
-    return send(res, 401, { error: "Enter the Ask Data access code set by the dashboard owner." });
+  if (!env.OPENAI_API_KEY) {
+    return send(res, 503, { error: "Ask Data is not configured. Set OPENAI_API_KEY on the server." });
   }
   let parsed;
   try {
@@ -78,7 +71,7 @@ export default async function askData(req, res, dependencies = {}) {
     return send(res, 400, { error: "The question or summary is invalid or too large. Choose a shorter date range and try again." });
   }
   if (!parsed.summary.totalCalls) return send(res, 400, { error: "No calls are available for these filters." });
-  // Best-effort instance limit, not a global spending cap across Vercel instances.
+  // Public paid endpoint: bound usage per instance; this is not a global spending cap.
   const now = Date.now();
   while (requests.length && requests[0] < now - 3600000) requests.shift();
   if (requests.length >= 20) return send(res, 429, { error: "Question limit reached. Please try again in an hour." });

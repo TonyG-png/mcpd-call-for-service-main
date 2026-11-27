@@ -10,13 +10,13 @@ function row(day: number, district = "3D", address = "100 PUBLIC RD"): Normalize
   return { id: `${day}`, startTime: new Date(2026, 10, day, 12), district, address, callType: "Theft", crNumber: "do-not-send", raw: { confidential: "do-not-send" } };
 }
 function summary() { return buildAskDataSummary([row(1), row(4), row(5), row(6, "4D")], filters, now, now); }
-const env = { OPENAI_API_KEY: "test-key", ASK_DATA_ACCESS_CODE: "test-code" };
+const env = { OPENAI_API_KEY: "test-key" };
 async function request(body = { question: "Are 3D calls increasing?", summary: summary() }, options: Record<string, unknown> = {}, upstream?: { ok: boolean; status: number; json?: () => Promise<unknown> }, settings = env) {
   let status = 0;
   let response;
   const fetcher = vi.fn().mockResolvedValue(upstream || { ok: true, json: async () => ({ status: "completed", model: "test", output: [{ type: "message", content: [{ type: "output_text", text: "3D calls increased [District 3D]." }] }], usage: { input_tokens: 500, output_tokens: 50 } }) });
   const res = { writeHead: (code) => { status = code; }, end: (value) => { response = JSON.parse(value); } };
-  await askData({ method: "POST", headers: { "x-ask-data-code": "test-code" }, body, ...options }, res, { env: settings, fetch: fetcher });
+  await askData({ method: "POST", headers: {}, body, ...options }, res, { env: settings, fetch: fetcher });
   return { status, response, fetcher };
 }
 
@@ -53,10 +53,10 @@ describe("Ask Data endpoint", () => {
     expect(result.status).toBe(400);
     expect(result.fetcher).not.toHaveBeenCalled();
   });
-  it("rejects unauthenticated requests before making a paid call", async () => {
-    const result = await request(undefined, { headers: {} });
-    expect(result.status).toBe(401);
-    expect(result.fetcher).not.toHaveBeenCalled();
+  it("accepts public questions without an access code", async () => {
+    const result = await request();
+    expect(result.status).toBe(200);
+    expect(result.fetcher).toHaveBeenCalledOnce();
   });
   it("rejects raw records or unknown fields", async () => {
     const result = await request({ question: "What changed?", summary: { ...summary(), rows: [{ cr_number: "private" }] } });
@@ -86,5 +86,15 @@ describe("Ask Data endpoint", () => {
     const result = await request(undefined, {}, { ok: true, status: 200, json: async () => ({ status: "incomplete", output: [] }) });
     expect(result.status).toBe(502);
     expect(result.response.error).toContain("incomplete");
+  });
+  it("retains the instance request limit for public questions", async () => {
+    for (let attempt = 0; attempt < 21; attempt++) {
+      const result = await request();
+      if (result.status === 429) {
+        expect(result.fetcher).not.toHaveBeenCalled();
+        return;
+      }
+    }
+    throw new Error("Expected the public request limit to reject further paid calls");
   });
 });

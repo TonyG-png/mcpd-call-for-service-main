@@ -66,18 +66,17 @@ The **Ask Data** tab answers questions about the selected CFS records using serv
    ```dotenv
    OPENAI_API_KEY=your-private-project-key
    OPENAI_MODEL=gpt-4.1-mini
-   ASK_DATA_ACCESS_CODE=choose-a-long-private-code
    ```
 
-3. Run `npm run server` in one terminal and `npm run dev` in another. Restart the server after changing environment variables. Open `/ask-data`, select dates/districts, enter your access code (not your API key), and ask a question.
-4. For Vercel, add those same three variables under **Project Settings > Environment Variables**, then redeploy. `api/ask-data.mjs` is the serverless endpoint. Routing checks filesystem/API matches before the SPA fallback.
+3. Run `npm run server` in one terminal and `npm run dev` in another. Restart the server after changing environment variables. Open `/ask-data`, select dates/districts, and ask a question. No visitor access code is required.
+4. For Vercel, add those same two variables under **Project Settings > Environment Variables**, then redeploy. Any previously configured `ASK_DATA_ACCESS_CODE` is unused and may be removed. `api/ask-data.mjs` is the serverless endpoint. Routing checks filesystem/API matches before the SPA fallback.
 5. Monitor usage at https://platform.openai.com/usage and configure project budget alerts. Consider disabling automatic credit recharge while testing. Project budget alerts and the app's instance rate limit are not a guaranteed global spending cutoff.
 
-Only pressing **Ask** makes a paid request: no background analysis, browsing tools, embeddings, or automatic retries. Requests cap question length, aggregate size (80 KB), output (900 tokens), and upstream time (45 seconds), and each server instance permits at most 20 requests per hour. Access-code protection keeps the feature closed to visitors without the code; rate limits reset on process restart and are not shared across Vercel instances. Use a durable shared limiter/authentication before offering broad public access. `store: false` disables Responses application-state storage; it does not promise zero retention of all provider logs. Do not expose this feature to sensitive nonpublic datasets.
+Only pressing **Ask** makes a paid request: no background analysis, browsing tools, embeddings, or automatic retries. Requests cap question length, aggregate size (80 KB), output (900 tokens), and upstream time (45 seconds), and each server instance permits at most 20 requests per hour. The feature is public: visitors' questions use the owner's OpenAI credit. Rate limits reset on process restart and are not shared across Vercel instances, so they are not a global spending cap. A durable shared limiter would be needed for a global request limit. `store: false` disables Responses application-state storage; it does not promise zero retention of all provider logs. Do not expose this feature to sensitive nonpublic datasets.
 
 Trends compare two equal-length complete-day windows inside the selected range. An odd middle day is omitted from the comparison, with exact bounds in the supporting snapshot. These are not year-over-year comparisons. Hot spots are top call-count addresses normalized for case/spacing, not a spatial density model. Answers include source-section references and a frozen summary snapshot. The model can still make mistakes: review the supplied counts before operational decisions. Aggregates are client-calculated and are not independently verified official totals. A question about a district excluded by current filters or a location outside the top ten may require changing filters. Each question stands alone; prior answers are not sent as chat history.
 
-Test with `npm test`, `npm run typecheck`, `npm run lint`, and `npm run build`. Automated tests mock OpenAI without using credit. Verify the configured endpoint manually with a public-data question, confirm source counts against the dashboard, and test an incorrect code. Without server credentials the endpoint returns an explicit setup message rather than making a paid request.
+Test with `npm test`, `npm run typecheck`, `npm run lint`, and `npm run build`. Automated tests mock OpenAI without using credit and verify code-free requests and instance rate limiting. Verify the configured endpoint manually with a public-data question and confirm source counts against the dashboard. Without a server API key the endpoint returns an explicit setup message rather than making a paid request.
 
 ## Website Analytics
 
