@@ -1,7 +1,7 @@
 import { Outlet, Link, useLocation } from "react-router-dom";
 import { useTheme } from "next-themes";
 import { useData } from "@/context/DataContext";
-import { Loader2 } from "lucide-react";
+import { Loader2, MessageSquareText } from "lucide-react";
 import GlobalFilters from "@/components/filters/GlobalFilters";
 import { Sun, Moon, RefreshCw, BarChart3, Map, MapPin, Layers, Table2, Menu, X, Timer, FileText, Car } from "lucide-react";
 import { useState } from "react";
@@ -14,6 +14,7 @@ const NAV_ITEMS = [
   { path: "/locations", label: "Locations", icon: MapPin },
   { path: "/reports", label: "Reports", icon: FileText },
   { path: "/vehicle-risk", label: "Vehicle Risk", icon: Car },
+  { path: "/ask-data", label: "Ask Data", icon: MessageSquareText },
   { path: "/explorer", label: "Explorer", icon: Table2 },
 ];
 
@@ -41,7 +42,7 @@ export default function AppLayout() {
           </div>
 
           {/* Desktop nav */}
-          <nav className="hidden md:flex items-center gap-1">
+          <nav className="hidden min-w-0 flex-1 overflow-x-auto xl:flex items-center gap-1 mx-3">
             {NAV_ITEMS.map((item) => {
               const Icon = item.icon;
               const isActive = location.pathname === item.path;
@@ -49,7 +50,7 @@ export default function AppLayout() {
                 <Link
                   key={item.path}
                   to={item.path}
-                  className={`flex items-center gap-1.5 px-3 py-1.5 rounded-md text-sm font-medium transition-colors ${
+                  className={`flex shrink-0 items-center gap-1.5 px-3 py-1.5 rounded-md text-sm font-medium transition-colors ${
                     isActive
                       ? "bg-primary text-primary-foreground"
                       : "text-muted-foreground hover:text-foreground hover:bg-secondary"
@@ -85,7 +86,7 @@ export default function AppLayout() {
             </button>
             {/* Mobile menu toggle */}
             <button
-              className="md:hidden p-2 rounded-md text-muted-foreground hover:text-foreground hover:bg-secondary"
+              className="xl:hidden p-2 rounded-md text-muted-foreground hover:text-foreground hover:bg-secondary"
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
             >
               {mobileMenuOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
@@ -95,7 +96,7 @@ export default function AppLayout() {
 
         {/* Mobile nav */}
         {mobileMenuOpen && (
-          <nav className="md:hidden border-t border-border bg-card px-4 py-2 flex flex-wrap gap-1">
+          <nav className="xl:hidden border-t border-border bg-card px-4 py-2 flex flex-wrap gap-1">
             {NAV_ITEMS.map((item) => {
               const Icon = item.icon;
               const isActive = location.pathname === item.path;

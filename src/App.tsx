@@ -17,6 +17,7 @@ import ResponseTimesPage from "./pages/ResponseTimesPage";
 import ReportsPage from "./pages/ReportsPage";
 import VehicleRiskPage from "./pages/VehicleRiskPage";
 import NotFound from "./pages/NotFound";
+import AskDataPage from "./pages/AskDataPage";
 
 const queryClient = new QueryClient();
 
@@ -39,6 +40,7 @@ const App = () => (
                   <Route path="/response-times" element={<ResponseTimesPage />} />
                   <Route path="/reports" element={<ReportsPage />} />
                   <Route path="/vehicle-risk" element={<VehicleRiskPage />} />
+                  <Route path="/ask-data" element={<AskDataPage />} />
                 </Route>
                 <Route path="*" element={<NotFound />} />
               </Routes>

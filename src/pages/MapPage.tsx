@@ -4,7 +4,7 @@ import { VEHICLE_THEFT_CALL_TYPE } from "@/lib/callTypes";
 import L from "leaflet";
 import { MapContainer, TileLayer, CircleMarker, Marker, Popup, useMap, useMapEvents } from "react-leaflet";
 import { useTheme } from "next-themes";
-import { AlertTriangle } from "lucide-react";
+import { AlertTriangle, Map as MapIcon, Satellite } from "lucide-react";
 
 const TOP_LEGEND_LIMIT = 8;
 const CLUSTER_GRID_SIZE = 52;
@@ -24,6 +24,7 @@ const CATEGORY_COLORS = [
 const OTHER_COLOR = "#64748b";
 
 type MapMode = "cluster" | "hotspots";
+type Basemap = "streets" | "satellite";
 
 interface MapIncident {
   id: string;
@@ -321,6 +322,7 @@ export default function MapPage() {
   const { theme } = useTheme();
   const [selectedCategory, setSelectedCategory] = useState<string | null>(null);
   const [mapMode, setMapMode] = useState<MapMode>("cluster");
+  const [basemap, setBasemap] = useState<Basemap>("streets");
 
   const geoCandidates = useMemo(
     () => filteredIncidents.filter((inc) => inc.latitude && inc.longitude),
@@ -429,9 +431,14 @@ export default function MapPage() {
     );
   }
 
-  const tileUrl = theme === "dark"
-    ? "https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png"
-    : "https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png";
+  const tileUrl = basemap === "satellite"
+    ? "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}"
+    : theme === "dark"
+      ? "https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png"
+      : "https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png";
+  const tileAttribution = basemap === "satellite"
+    ? "Tiles &copy; Esri"
+    : '&copy; <a href="https://carto.com">CARTO</a>';
 
   return (
     <div className="space-y-4">
@@ -457,6 +464,34 @@ export default function MapPage() {
               </button>
             ))}
           </div>
+          <div className="inline-flex w-fit rounded-md border border-border bg-card p-1 text-xs" aria-label="Map style">
+            <button
+              type="button"
+              onClick={() => setBasemap("streets")}
+              title="Street basemap"
+              className={`inline-flex items-center gap-1.5 rounded px-3 py-1.5 font-medium transition-colors ${
+                basemap === "streets"
+                  ? "bg-primary text-primary-foreground"
+                  : "text-muted-foreground hover:bg-accent hover:text-foreground"
+              }`}
+            >
+              <MapIcon className="h-3.5 w-3.5" />
+              Streets
+            </button>
+            <button
+              type="button"
+              onClick={() => setBasemap("satellite")}
+              title="Satellite imagery basemap"
+              className={`inline-flex items-center gap-1.5 rounded px-3 py-1.5 font-medium transition-colors ${
+                basemap === "satellite"
+                  ? "bg-primary text-primary-foreground"
+                  : "text-muted-foreground hover:bg-accent hover:text-foreground"
+              }`}
+            >
+              <Satellite className="h-3.5 w-3.5" />
+              Satellite
+            </button>
+          </div>
         </div>
         <span className="text-xs text-muted-foreground">
           {geoIncidents.length.toLocaleString()} of {geoCandidates.length.toLocaleString()} geocoded incidents mapped
@@ -470,7 +505,7 @@ export default function MapPage() {
           style={{ height: "100%", width: "100%" }}
           scrollWheelZoom={true}
         >
-          <TileLayer url={tileUrl} attribution='&copy; <a href="https://carto.com">CARTO</a>' />
+          <TileLayer url={tileUrl} attribution={tileAttribution} />
           {mapMode === "cluster" ? (
             <ClusteredIncidentLayer incidents={geoIncidents} categoryColorMap={categoryColorMap} />
           ) : (
@@ -511,7 +546,7 @@ export default function MapPage() {
       <p className="text-[10px] text-muted-foreground">
         {mapMode === "cluster"
           ? "Marker clustering is enabled for high-volume views. Click a cluster to zoom into that area."
-          : "Hot spots show relative call density as a heat surface for the current filters and selected legend category."} Use filters to narrow results. District/beat boundary overlays can be added with GeoJSON files.
+          : "Hot spots show relative call density as a heat surface for the current filters and selected legend category. Select Satellite to compare density with the physical environment."} Use filters to narrow results. District/beat boundary overlays can be added with GeoJSON files.
       </p>
     </div>
   );

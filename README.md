@@ -38,11 +38,46 @@ npm run dev
 
 The dashboard date filters include 7 days, 14 days, 28 days, and YTD. These ranges use complete calendar days and exclude the current partial day. Longer historical analysis should use server-side aggregate queries or cached reports instead of loading prior full-year raw records into the browser.
 
+### Daily CFS Cache
+
+CFS records and their field mappings are saved in the browser's IndexedDB storage. The first request for a range each local calendar day refreshes that range from the county API. Reopening the app that day reuses the saved data, and a saved YTD range also covers shorter ranges. A range not yet covered still needs its first download. Nothing runs while the app is closed. Each daily refresh retrieves the full requested range to capture corrections to final call types and report numbers. The header's update time reflects the actual successful download, and the refresh button bypasses the daily cache.
+
+This cache is per browser and website address, without a shared database or new hosting service. Clearing browser data, switching devices, or private browsing can require a new download. Up to four ranges are stored, with covered ranges replaced to limit disk usage. If browser storage is unavailable or full, the dashboard continues using the API. A failed download does not replace saved data or mark it fresh. No configuration is needed. Verify with `npm test`, `npm run typecheck`, `npm run lint`, and `npm run build`; manually load YTD, reload, and switch to 7 Days to confirm no repeat CFS requests in the browser Network panel, then use refresh to force a new download.
+
 Response time metrics exclude Telephone Reporting Unit (TRU) calls. TRU calls are identified by final call types explicitly marked `TRS` or `Telephone Reporting Unit`.
 
 The Operations dashboard excludes `DT-Detail` calls from its cards and charts.
 
 Operations call-type summaries group by the call-type code before the dash, so values such as `STAB` and `STAB-Stabbing` are treated as the same call type.
+
+## Geographic Heat Map
+
+The Map tab includes **Cluster** and **Hot Spots** views. Select **Hot Spots** and then **Satellite** to place the filtered calls-for-service density surface over Esri World Imagery. The heat surface reflects only the active dashboard filters and any selected call-type legend item; it indicates relative density, not verified crime hot spots or incident severity.
+
+## Ask About the Data (OpenAI)
+
+The **Ask Data** tab answers questions about the selected CFS records using server-side OpenAI Responses. It sends the question plus bounded public aggregates: district counts, top ten locations and call types per scope, monthly/hourly counts, and equal-length earlier/later comparisons. It does not upload individual records, CR numbers, coordinates, or the full raw dataset. Never enter sensitive information in questions. This is a separate public-aggregate feature; local Ollama remains the option for raw-record RAG. No API key goes to the browser.
+
+### First-time setup
+
+1. Create a project API key at https://platform.openai.com/api-keys. Keep it private; do not paste it into chat, commit it, or use a `VITE_` variable.
+2. For local development, add the following to the repository root `.env` (ignored by Git), preserving other existing settings:
+
+   ```dotenv
+   OPENAI_API_KEY=your-private-project-key
+   OPENAI_MODEL=gpt-4.1-mini
+   ASK_DATA_ACCESS_CODE=choose-a-long-private-code
+   ```
+
+3. Run `npm run server` in one terminal and `npm run dev` in another. Restart the server after changing environment variables. Open `/ask-data`, select dates/districts, enter your access code (not your API key), and ask a question.
+4. For Vercel, add those same three variables under **Project Settings > Environment Variables**, then redeploy. `api/ask-data.mjs` is the serverless endpoint. Routing checks filesystem/API matches before the SPA fallback.
+5. Monitor usage at https://platform.openai.com/usage and configure project budget alerts. Consider disabling automatic credit recharge while testing. Project budget alerts and the app's instance rate limit are not a guaranteed global spending cutoff.
+
+Only pressing **Ask** makes a paid request: no background analysis, browsing tools, embeddings, or automatic retries. Requests cap question length, aggregate size (80 KB), output (900 tokens), and upstream time (45 seconds), and each server instance permits at most 20 requests per hour. Access-code protection keeps the feature closed to visitors without the code; rate limits reset on process restart and are not shared across Vercel instances. Use a durable shared limiter/authentication before offering broad public access. `store: false` disables Responses application-state storage; it does not promise zero retention of all provider logs. Do not expose this feature to sensitive nonpublic datasets.
+
+Trends compare two equal-length complete-day windows inside the selected range. An odd middle day is omitted from the comparison, with exact bounds in the supporting snapshot. These are not year-over-year comparisons. Hot spots are top call-count addresses normalized for case/spacing, not a spatial density model. Answers include source-section references and a frozen summary snapshot. The model can still make mistakes: review the supplied counts before operational decisions. Aggregates are client-calculated and are not independently verified official totals. A question about a district excluded by current filters or a location outside the top ten may require changing filters. Each question stands alone; prior answers are not sent as chat history.
+
+Test with `npm test`, `npm run typecheck`, `npm run lint`, and `npm run build`. Automated tests mock OpenAI without using credit. Verify the configured endpoint manually with a public-data question, confirm source counts against the dashboard, and test an incorrect code. Without server credentials the endpoint returns an explicit setup message rather than making a paid request.
 
 ## Website Analytics
 

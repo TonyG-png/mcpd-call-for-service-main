@@ -1,4 +1,5 @@
-import React, { createContext, useContext, useState, useEffect, useCallback, useMemo } from "react";
+import React, { createContext, useContext, useState, useEffect, useCallback, useMemo, useRef } from "react";
+import { loadCachedCfs } from "@/services/cfsCache";
 import { defaultConfig } from "@/config/dataset";
 import { getDateRangeBounds } from "@/lib/dateRanges";
 import { getDisplayCallType, isDetailCallType } from "@/lib/callTypes";
@@ -47,56 +48,59 @@ export function DataProvider({ children }: { children: React.ReactNode }) {
   const [error, setError] = useState<string | null>(null);
   const [lastRefreshed, setLastRefreshed] = useState<Date | null>(null);
   const [loadProgress, setLoadProgress] = useState(0);
+  const loadSequence = useRef(0);
 
-  const loadData = useCallback(async () => {
+  const loadData = useCallback(async (force = false) => {
+    const sequence = ++loadSequence.current;
     setIsLoading(true);
     setError(null);
     setLoadProgress(0);
     try {
-      // Step 1: Schema discovery (with fallback)
-      let cols: SocrataColumn[];
-      try {
-        cols = await fetchSchema(defaultConfig);
-      } catch {
-        console.warn("Metadata API failed, using fallback schema discovery");
-        cols = await fetchSchemaFallback(defaultConfig);
-      }
-      setColumns(cols);
-      console.log("Discovered columns:", cols.map((c) => `${c.fieldName} (${c.dataTypeName})`));
-
-      // Step 2: Derive field mappings
-      const mapping = discoverFieldMappings(cols, defaultConfig.fieldOverrides);
-      setFieldMapping(mapping);
-      console.log("Field mapping:", mapping);
-
-      // Step 3: Fetch data for the selected range via OData pagination.
-      const raw = await fetchData(
-        defaultConfig,
-        mapping,
-        filters.dateRange,
-        (count) => {
-          setLoadProgress(count);
-        },
-        filters.customStartDate,
-        filters.customEndDate,
-      );
-      const normalized = raw
+      const bounds = getDateRangeBounds(filters.dateRange, new Date(), filters.customStartDate, filters.customEndDate);
+      const dataset = JSON.stringify([defaultConfig.domain, defaultConfig.datasetId, defaultConfig.fieldOverrides, "raw-v1"]);
+      const result = await loadCachedCfs(dataset, bounds.start.getTime(), bounds.end?.getTime() ?? Infinity, force, async () => {
+        let cols: SocrataColumn[];
+        try {
+          cols = await fetchSchema(defaultConfig);
+        } catch {
+          console.warn("Metadata API failed, using fallback schema discovery");
+          cols = await fetchSchemaFallback(defaultConfig);
+        }
+        const mapping = discoverFieldMappings(cols, defaultConfig.fieldOverrides);
+        const raw = await fetchData(
+          defaultConfig,
+          mapping,
+          filters.dateRange,
+          (count) => {
+            if (sequence === loadSequence.current) setLoadProgress(count);
+          },
+          filters.customStartDate,
+          filters.customEndDate,
+        );
+        return { columns: cols, mapping, rows: raw };
+      });
+      if (sequence !== loadSequence.current) return;
+      setColumns(result.columns);
+      setFieldMapping(result.mapping);
+      const normalized = result.rows
         .map((r, i) => {
-          const incident = normalizeIncident(r, mapping, i);
+          const incident = normalizeIncident(r, result.mapping, i);
           return {
             ...incident,
             rawCallType: incident.callType,
             callType: getDisplayCallType(incident.callType, incident.priority),
           };
         })
-        .filter((incident) => !isDetailCallType(incident.callType));
+        .filter((incident) => !isDetailCallType(incident.callType) &&
+          (!incident.startTime || (incident.startTime >= bounds.start && (!bounds.end || incident.startTime < bounds.end))));
       setIncidents(normalized);
-      setLastRefreshed(new Date());
+      setLastRefreshed(new Date(result.updatedAt));
     } catch (e: unknown) {
+      if (sequence !== loadSequence.current) return;
       console.error("Data load error:", e);
       setError(e instanceof Error ? e.message : "Failed to load data");
     } finally {
-      setIsLoading(false);
+      if (sequence === loadSequence.current) setIsLoading(false);
     }
   }, [filters.customEndDate, filters.customStartDate, filters.dateRange]);
 
@@ -149,7 +153,7 @@ export function DataProvider({ children }: { children: React.ReactNode }) {
         isLoading,
         error,
         lastRefreshed,
-        refresh: loadData,
+        refresh: () => { void loadData(true); },
         availableFields,
         loadProgress,
       }}
