@@ -1,3 +1,5 @@
+export { isExcludedTopLocation } from "../../shared/locationExclusions.mjs";
+
 export function normalizeLocationPart(value?: string | null) {
   return value?.trim().replace(/\s+/g, " ").toUpperCase() || "";
 }

@@ -1,6 +1,7 @@
 // @vitest-environment node
 import { describe, expect, it, vi } from "vitest";
 import { buildAskDataSummary } from "@/lib/askDataSummary";
+import { isExcludedTopLocation } from "@/lib/locations";
 import type { FilterState, NormalizedIncident } from "@/types/incident";
 import askData, { questionSchema } from "../../server/ask-data.mjs";
 
@@ -21,6 +22,24 @@ async function request(body = { question: "Are 3D calls increasing?", summary: s
 }
 
 describe("Ask Data aggregates", () => {
+  it("excludes the Rockville reporting station from rankings without removing CFS totals", () => {
+    const rows = [{ ...row(1, "3D", "1 BLK W MONTGOMERY AVE"), city: "ROCKVILLE" }, row(2),
+      { ...row(3, "3D", "200 OTHER RD"), callType: "Station Response" }];
+    const data = buildAskDataSummary(rows, filters, now, now);
+    expect(data.totalCalls).toBe(3);
+    expect(data.scopes[0].topLocations).toEqual([{ label: "100 PUBLIC RD", calls: 1 }]);
+    expect(data.scopes.find((scope) => scope.district === "3D").topLocations).toEqual(data.scopes[0].topLocations);
+    expect(data.scopes[0].topCallTypes).toContainEqual({ label: "THEFT", calls: 2 });
+  });
+  it("matches station address variants without excluding nearby blocks or other towns", () => {
+    for (const address of ["1 BLK W MONTGOMERY AVE", " 1  blk w. montgomery ave. ", "1 BLOCK OF WEST MONTGOMERY AVENUE"]) {
+      expect(isExcludedTopLocation({ address, city: "Rockville" })).toBe(true);
+    }
+    expect(isExcludedTopLocation({ address: "1 BLK W MONTGOMERY AVE" })).toBe(true);
+    expect(isExcludedTopLocation({ address: "100 BLK W MONTGOMERY AVE", city: "ROCKVILLE" })).toBe(false);
+    expect(isExcludedTopLocation({ address: "1 BLK MONTGOMERY VILLAGE AVE", city: "GAITHERSBURG" })).toBe(false);
+    expect(isExcludedTopLocation({ address: "1 BLK W MONTGOMERY AVE", city: "OTHER CITY" })).toBe(false);
+  });
   it("compares equal windows and isolates district counts", () => {
     const data = summary();
     expect(questionSchema.safeParse({ question: "What changed?", summary: data }).success).toBe(true);

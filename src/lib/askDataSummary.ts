@@ -1,4 +1,5 @@
 import { getDateRangeBounds } from "@/lib/dateRanges";
+import { isExcludedTopLocation } from "@/lib/locations";
 import type { FilterState, NormalizedIncident } from "@/types/incident";
 
 export function dayLabel(date: Date) {
@@ -12,6 +13,7 @@ function addDays(date: Date, days: number) {
 function topCounts(rows: NormalizedIncident[], field: "address" | "callType") {
   const counts = new Map<string, number>();
   for (const row of rows) {
+    if (field === "address" && isExcludedTopLocation(row)) continue;
     const value = row[field]?.trim().replace(/\s+/g, " ").toUpperCase().slice(0, 160);
     if (value) counts.set(value, (counts.get(value) || 0) + 1);
   }

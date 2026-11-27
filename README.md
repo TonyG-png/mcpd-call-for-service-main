@@ -52,6 +52,8 @@ Operations call-type summaries group by the call-type code before the dash, so v
 
 ## Geographic Heat Map
 
+Top-location rankings in Locations and Ask Data exclude Station Response calls and the reporting-station block `1 BLK W MONTGOMERY AVE` in Rockville (including spelling/case/spacing variants). Other call types at that station address are excluded from these rankings too; overall CFS counts remain unchanged. The location-summary refresh uses the same shared exclusion. Verify with `npm test` and the standard typecheck/lint/build commands.
+
 The Map tab includes **Cluster** and **Hot Spots** views. Select **Hot Spots** and then **Satellite** to place the filtered calls-for-service density surface over Esri World Imagery. The heat surface reflects only the active dashboard filters and any selected call-type legend item; it indicates relative density, not verified crime hot spots or incident severity.
 
 ## Ask About the Data (OpenAI)

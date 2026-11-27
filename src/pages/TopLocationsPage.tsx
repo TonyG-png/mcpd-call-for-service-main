@@ -16,7 +16,7 @@ import { useData } from "@/context/DataContext";
 import ChartCard from "@/components/dashboard/ChartCard";
 import MetricCard from "@/components/dashboard/MetricCard";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
-import { formatLocationLabel, getNormalizedLocationKey, normalizeLocationPart } from "@/lib/locations";
+import { formatLocationLabel, getNormalizedLocationKey, normalizeLocationPart, isExcludedTopLocation } from "@/lib/locations";
 
 interface LocationSummary {
   key: string;
@@ -125,9 +125,6 @@ const changeBadgeClasses: Record<ChangeBand, string> = {
   insufficient: "border-border bg-muted/40 text-muted-foreground",
 };
 
-const isStationResponse = (callType?: string) =>
-  normalizeLocationPart(callType) === "STATION RESPONSE";
-
 const getTopCallTypes = (callTypes: Map<string, number>) =>
   Array.from(callTypes.entries())
     .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
@@ -171,7 +168,7 @@ export default function TopLocationsPage() {
   }, [monthlySummary.length, summaryError]);
 
   const locationEligibleIncidents = useMemo(
-    () => filteredIncidents.filter((incident) => !isStationResponse(incident.callType)),
+    () => filteredIncidents.filter((incident) => !isExcludedTopLocation(incident)),
     [filteredIncidents],
   );
 
@@ -340,7 +337,7 @@ export default function TopLocationsPage() {
         <MetricCard
           title="Excluded"
           value={excludedStationResponses.toLocaleString()}
-          subtitle="Station response calls"
+          subtitle="Station responses and excluded station addresses"
           icon={<Activity className="h-4 w-4" />}
         />
         <MetricCard

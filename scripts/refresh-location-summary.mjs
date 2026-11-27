@@ -1,5 +1,6 @@
 import fs from "node:fs/promises";
 import path from "node:path";
+import { isExcludedTopLocation } from "../shared/locationExclusions.mjs";
 
 const DOMAIN = "data.montgomerycountymd.gov";
 const DATASET_ID = "98cc-bc7d";
@@ -260,6 +261,7 @@ async function main() {
   for (const row of rows) {
     const callType = getDisplayCallType(row.initial_type, row.priority);
     if (isDetailCallType(callType)) continue;
+    if (isExcludedTopLocation({ address: row.address, city: row.city, callType })) continue;
 
     const normalizedLocation = getNormalizedLocationKey(row.address, row.city);
     if (!normalizedLocation) continue;
