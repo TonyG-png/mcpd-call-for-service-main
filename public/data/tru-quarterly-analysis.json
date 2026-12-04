@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-03T17:12:18.209Z",
+  "generated_at": "2026-12-04T06:59:15.319Z",
   "source": {
     "domain": "data.montgomerycountymd.gov",
     "dataset_id": "98cc-bc7d",
@@ -36,15 +36,15 @@
       "patrol_estimate_calls": 363880,
       "tru_calls_per_day": 40.536986301369865,
       "patrol_estimate_calls_per_day": 498.4657534246575,
-      "event_reports_total": 73397,
-      "tru_event_reports": 18132,
-      "patrol_estimate_event_reports": 55265,
+      "event_reports_total": 73409,
+      "tru_event_reports": 18134,
+      "patrol_estimate_event_reports": 55275,
       "tru_share_of_total_calls": 7.520738451528953,
-      "tru_share_of_event_reports": 24.704006975761953,
-      "tru_event_report_conversion": 61.273317112733174,
-      "patrol_estimate_event_report_conversion": 15.18769924150819,
-      "tru_calls_without_event_report": 11460,
-      "tru_calls_without_event_report_share": 38.726682887266826,
+      "tru_share_of_event_reports": 24.70269313027013,
+      "tru_event_report_conversion": 61.2800756961341,
+      "patrol_estimate_event_report_conversion": 15.190447400241839,
+      "tru_calls_without_event_report": 11458,
+      "tru_calls_without_event_report_share": 38.71992430386591,
       "tru_timing": {
         "valid_count": 29520,
         "coverage_share": 99.7566909975669,
@@ -57,15 +57,15 @@
         "over_4_hours_share": 8.218157181571815
       },
       "patrol_estimate_report_call_timing": {
-        "valid_count": 55166,
+        "valid_count": 55175,
         "coverage_share": 100,
-        "average_seconds": 6248.123608744517,
+        "average_seconds": 6248.367104666969,
         "median_seconds": 4836,
-        "p90_seconds": 11961.5,
-        "over_1_hour_share": 66.78932675923576,
-        "over_2_hours_share": 28.575571910234565,
-        "over_3_hours_share": 12.788674183373816,
-        "over_4_hours_share": 6.034514012253925
+        "p90_seconds": 11961.599999999999,
+        "over_1_hour_share": 66.78930675124603,
+        "over_2_hours_share": 28.576347983688265,
+        "over_3_hours_share": 12.788400543724512,
+        "over_4_hours_share": 6.035342093339375
       },
       "routing_outcomes": {
         "remained_tru": 29200,
@@ -128,52 +128,52 @@
         {
           "type": "Theft",
           "calls": 3745,
-          "share": 32.67888307155323
+          "share": 32.68458718799092
         },
         {
           "type": "Fraud",
-          "calls": 2347,
-          "share": 20.479930191972077
+          "calls": 2346,
+          "share": 20.474777448071215
         },
         {
           "type": "Vehicle Theft",
           "calls": 1575,
-          "share": 13.743455497382199
+          "share": 13.745854424855997
         },
         {
           "type": "Administrative / Lost or Found Property",
           "calls": 1507,
-          "share": 13.150087260034905
+          "share": 13.152382614766974
         },
         {
           "type": "Follow Up / Supplemental",
           "calls": 1256,
-          "share": 10.959860383944154
+          "share": 10.961773433408972
         },
         {
           "type": "Vandalism",
-          "calls": 775,
-          "share": 6.7626527050610825
+          "calls": 774,
+          "share": 6.7551056030720895
         },
         {
           "type": "Harassment / Threats / Stalking",
           "calls": 233,
-          "share": 2.0331588132635257
+          "share": 2.0335137022167915
         },
         {
           "type": "Assault",
           "calls": 17,
-          "share": 0.14834205933682373
+          "share": 0.1483679525222552
         },
         {
           "type": "Trespassing / Unwanted",
           "calls": 4,
-          "share": 0.034904013961605584
+          "share": 0.03491010647582475
         },
         {
           "type": "HOMEDTNT- TRS HOME DETENTION - TELEPHONE REPORTING UNIT",
           "calls": 1,
-          "share": 0.008726003490401396
+          "share": 0.008727526618956188
         }
       ],
       "demand_profile": {
@@ -2408,15 +2408,15 @@
         "patrol_estimate_calls": 45342,
         "tru_calls_per_day": 39.46739130434783,
         "patrol_estimate_calls_per_day": 492.8478260869565,
-        "event_reports_total": 8724,
-        "tru_event_reports": 2189,
-        "patrol_estimate_event_reports": 6535,
+        "event_reports_total": 8736,
+        "tru_event_reports": 2191,
+        "patrol_estimate_event_reports": 6545,
         "tru_share_of_total_calls": 7.414289506462744,
-        "tru_share_of_event_reports": 25.091701054562126,
-        "tru_event_report_conversion": 60.286422473147894,
-        "patrol_estimate_event_report_conversion": 14.412685810065723,
-        "tru_calls_without_event_report": 1442,
-        "tru_calls_without_event_report_share": 39.713577526852106,
+        "tru_share_of_event_reports": 25.080128205128204,
+        "tru_event_report_conversion": 60.341503717984025,
+        "patrol_estimate_event_report_conversion": 14.434740417273167,
+        "tru_calls_without_event_report": 1440,
+        "tru_calls_without_event_report_share": 39.658496282015975,
         "tru_timing": {
           "valid_count": 3630,
           "coverage_share": 99.97245937758194,
@@ -2429,15 +2429,15 @@
           "over_4_hours_share": 4.793388429752066
         },
         "patrol_estimate_report_call_timing": {
-          "valid_count": 6523,
+          "valid_count": 6532,
           "coverage_share": 100,
-          "average_seconds": 6241.64188256937,
-          "median_seconds": 4869,
-          "p90_seconds": 11762.800000000001,
-          "over_1_hour_share": 67.56093821861107,
-          "over_2_hours_share": 28.192549440441518,
-          "over_3_hours_share": 12.24896520006132,
-          "over_4_hours_share": 5.85620113444734
+          "average_seconds": 6243.707593386405,
+          "median_seconds": 4871,
+          "p90_seconds": 11763.400000000003,
+          "over_1_hour_share": 67.55970606246173,
+          "over_2_hours_share": 28.19963257807716,
+          "over_3_hours_share": 12.24739742804654,
+          "over_4_hours_share": 5.863441518677281
         },
         "routing_outcomes": {
           "remained_tru": 3596,
@@ -2490,42 +2490,42 @@
           {
             "type": "Theft",
             "calls": 451,
-            "share": 31.27600554785021
+            "share": 31.319444444444443
           },
           {
             "type": "Fraud",
-            "calls": 293,
-            "share": 20.31900138696255
+            "calls": 292,
+            "share": 20.27777777777778
           },
           {
             "type": "Administrative / Lost or Found Property",
             "calls": 213,
-            "share": 14.771151178918169
+            "share": 14.791666666666666
           },
           {
             "type": "Vehicle Theft",
             "calls": 207,
-            "share": 14.35506241331484
+            "share": 14.374999999999998
           },
           {
             "type": "Follow Up / Supplemental",
             "calls": 150,
-            "share": 10.402219140083217
+            "share": 10.416666666666668
           },
           {
             "type": "Vandalism",
-            "calls": 103,
-            "share": 7.142857142857142
+            "calls": 102,
+            "share": 7.083333333333333
           },
           {
             "type": "Harassment / Threats / Stalking",
             "calls": 24,
-            "share": 1.6643550624133148
+            "share": 1.6666666666666667
           },
           {
             "type": "Trespassing / Unwanted",
             "calls": 1,
-            "share": 0.06934812760055478
+            "share": 0.06944444444444445
           }
         ],
         "demand_profile": {
@@ -2700,13 +2700,13 @@
         "patrol_estimate_calls": 64019,
         "tru_calls_per_day": 4.7027397260273975,
         "patrol_estimate_calls_per_day": 87.6972602739726,
-        "event_reports_total": 11066,
+        "event_reports_total": 11067,
         "tru_event_reports": 1997,
-        "patrol_estimate_event_reports": 9069,
+        "patrol_estimate_event_reports": 9070,
         "tru_share_of_total_calls": 5.089545158038309,
-        "tru_share_of_event_reports": 18.04626784746069,
+        "tru_share_of_event_reports": 18.044637209722598,
         "tru_event_report_conversion": 58.17069618409554,
-        "patrol_estimate_event_report_conversion": 14.166106937003079,
+        "patrol_estimate_event_report_conversion": 14.167668973273559,
         "tru_calls_without_event_report": 1436,
         "tru_calls_without_event_report_share": 41.82930381590445,
         "tru_timing": {
@@ -2721,15 +2721,15 @@
           "over_4_hours_share": 7.8970459198596075
         },
         "patrol_estimate_report_call_timing": {
-          "valid_count": 9033,
+          "valid_count": 9034,
           "coverage_share": 100,
-          "average_seconds": 6585.670984169157,
-          "median_seconds": 5377,
-          "p90_seconds": 12757.6,
-          "over_1_hour_share": 70.60777150448357,
-          "over_2_hours_share": 32.8462304882099,
-          "over_3_hours_share": 14.590944315288388,
-          "over_4_hours_share": 7.0187091774604236
+          "average_seconds": 6584.948195705114,
+          "median_seconds": 5376.5,
+          "p90_seconds": 12757.4,
+          "over_1_hour_share": 70.59995572282489,
+          "over_2_hours_share": 32.84259464246181,
+          "over_3_hours_share": 14.589329200796989,
+          "over_4_hours_share": 7.017932255922073
         },
         "routing_outcomes": {
           "remained_tru": 3387,
@@ -4992,13 +4992,13 @@
           "patrol_estimate_calls": 8122,
           "tru_calls_per_day": 4.25,
           "patrol_estimate_calls_per_day": 88.28260869565217,
-          "event_reports_total": 1435,
+          "event_reports_total": 1436,
           "tru_event_reports": 220,
-          "patrol_estimate_event_reports": 1215,
+          "patrol_estimate_event_reports": 1216,
           "tru_share_of_total_calls": 4.592975449312816,
-          "tru_share_of_event_reports": 15.33101045296167,
+          "tru_share_of_event_reports": 15.32033426183844,
           "tru_event_report_conversion": 56.26598465473146,
-          "patrol_estimate_event_report_conversion": 14.959369613395715,
+          "patrol_estimate_event_report_conversion": 14.971681851760652,
           "tru_calls_without_event_report": 171,
           "tru_calls_without_event_report_share": 43.73401534526854,
           "tru_timing": {
@@ -5013,15 +5013,15 @@
             "over_4_hours_share": 3.580562659846547
           },
           "patrol_estimate_report_call_timing": {
-            "valid_count": 1208,
+            "valid_count": 1209,
             "coverage_share": 100,
-            "average_seconds": 6594.885761589404,
-            "median_seconds": 5328.5,
-            "p90_seconds": 12224.799999999996,
-            "over_1_hour_share": 71.27483443708608,
-            "over_2_hours_share": 29.80132450331126,
-            "over_3_hours_share": 13.410596026490065,
-            "over_4_hours_share": 6.3741721854304645
+            "average_seconds": 6589.477253928867,
+            "median_seconds": 5327,
+            "p90_seconds": 12215.200000000004,
+            "over_1_hour_share": 71.21588089330024,
+            "over_2_hours_share": 29.776674937965257,
+            "over_3_hours_share": 13.399503722084367,
+            "over_4_hours_share": 6.368899917287014
           },
           "routing_outcomes": {
             "remained_tru": 389,
@@ -7836,13 +7836,13 @@
         "patrol_estimate_calls": 71280,
         "tru_calls_per_day": 10.331506849315069,
         "patrol_estimate_calls_per_day": 97.64383561643835,
-        "event_reports_total": 15819,
+        "event_reports_total": 15820,
         "tru_event_reports": 4804,
-        "patrol_estimate_event_reports": 11015,
+        "patrol_estimate_event_reports": 11016,
         "tru_share_of_total_calls": 9.568394610641699,
-        "tru_share_of_event_reports": 30.368544155762056,
+        "tru_share_of_event_reports": 30.366624525916563,
         "tru_event_report_conversion": 63.69663219305224,
-        "patrol_estimate_event_report_conversion": 15.45314253647587,
+        "patrol_estimate_event_report_conversion": 15.454545454545453,
         "tru_calls_without_event_report": 2738,
         "tru_calls_without_event_report_share": 36.30336780694776,
         "tru_timing": {
@@ -7857,15 +7857,15 @@
           "over_4_hours_share": 7.8629300039845935
         },
         "patrol_estimate_report_call_timing": {
-          "valid_count": 11005,
+          "valid_count": 11006,
           "coverage_share": 100,
-          "average_seconds": 6008.541844616084,
+          "average_seconds": 6008.896692713066,
           "median_seconds": 4464,
-          "p90_seconds": 11985.800000000001,
-          "over_1_hour_share": 62.017264879600184,
-          "over_2_hours_share": 26.651522035438436,
-          "over_3_hours_share": 12.59427532939573,
-          "over_4_hours_share": 5.970013630168106
+          "p90_seconds": 11985.5,
+          "over_1_hour_share": 62.02071597310558,
+          "over_2_hours_share": 26.65818644375795,
+          "over_3_hours_share": 12.59313101944394,
+          "over_4_hours_share": 5.969471197528621
         },
         "routing_outcomes": {
           "remained_tru": 7445,
@@ -10143,13 +10143,13 @@
           "patrol_estimate_calls": 8720,
           "tru_calls_per_day": 10.695652173913043,
           "patrol_estimate_calls_per_day": 94.78260869565217,
-          "event_reports_total": 1903,
+          "event_reports_total": 1904,
           "tru_event_reports": 613,
-          "patrol_estimate_event_reports": 1290,
+          "patrol_estimate_event_reports": 1291,
           "tru_share_of_total_calls": 10.1401483924155,
-          "tru_share_of_event_reports": 32.212296374146085,
+          "tru_share_of_event_reports": 32.195378151260506,
           "tru_event_report_conversion": 62.29674796747967,
-          "patrol_estimate_event_report_conversion": 14.793577981651376,
+          "patrol_estimate_event_report_conversion": 14.805045871559633,
           "tru_calls_without_event_report": 371,
           "tru_calls_without_event_report_share": 37.703252032520325,
           "tru_timing": {
@@ -10164,15 +10164,15 @@
             "over_4_hours_share": 5.08130081300813
           },
           "patrol_estimate_report_call_timing": {
-            "valid_count": 1289,
+            "valid_count": 1290,
             "coverage_share": 100,
-            "average_seconds": 5989.474010861132,
-            "median_seconds": 4501,
-            "p90_seconds": 11737.2,
-            "over_1_hour_share": 63.69278510473235,
-            "over_2_hours_share": 26.60977501939488,
-            "over_3_hours_share": 11.714507370054307,
-            "over_4_hours_share": 5.896043444530644
+            "average_seconds": 5992.516279069768,
+            "median_seconds": 4502.5,
+            "p90_seconds": 11736.100000000002,
+            "over_1_hour_share": 63.72093023255814,
+            "over_2_hours_share": 26.666666666666668,
+            "over_3_hours_share": 11.705426356589149,
+            "over_4_hours_share": 5.891472868217054
           },
           "routing_outcomes": {
             "remained_tru": 973,
@@ -10414,15 +10414,15 @@
         "patrol_estimate_calls": 67335,
         "tru_calls_per_day": 7.578082191780822,
         "patrol_estimate_calls_per_day": 92.23972602739725,
-        "event_reports_total": 13110,
-        "tru_event_reports": 3373,
-        "patrol_estimate_event_reports": 9737,
+        "event_reports_total": 13115,
+        "tru_event_reports": 3375,
+        "patrol_estimate_event_reports": 9740,
         "tru_share_of_total_calls": 7.59191403515995,
-        "tru_share_of_event_reports": 25.72845156369184,
-        "tru_event_report_conversion": 60.97252349963846,
-        "patrol_estimate_event_report_conversion": 14.460533155119922,
-        "tru_calls_without_event_report": 2159,
-        "tru_calls_without_event_report_share": 39.02747650036154,
+        "tru_share_of_event_reports": 25.73389248951582,
+        "tru_event_report_conversion": 61.00867678958786,
+        "patrol_estimate_event_report_conversion": 14.4649884903839,
+        "tru_calls_without_event_report": 2157,
+        "tru_calls_without_event_report_share": 38.99132321041215,
         "tru_timing": {
           "valid_count": 5523,
           "coverage_share": 99.83731019522777,
@@ -10435,15 +10435,15 @@
           "over_4_hours_share": 8.926308165851891
         },
         "patrol_estimate_report_call_timing": {
-          "valid_count": 9721,
+          "valid_count": 9724,
           "coverage_share": 100,
-          "average_seconds": 6269.107293488324,
-          "median_seconds": 4804,
-          "p90_seconds": 11793,
-          "over_1_hour_share": 66.7009566916984,
-          "over_2_hours_share": 28.43328875630079,
-          "over_3_hours_share": 12.509001131570827,
-          "over_4_hours_share": 5.760724205328669
+          "average_seconds": 6271.851192924722,
+          "median_seconds": 4804.5,
+          "p90_seconds": 11794.400000000001,
+          "over_1_hour_share": 66.71122994652407,
+          "over_2_hours_share": 28.44508432743727,
+          "over_3_hours_share": 12.515425750719869,
+          "over_4_hours_share": 5.769230769230769
         },
         "routing_outcomes": {
           "remained_tru": 5465,
@@ -10496,42 +10496,42 @@
           {
             "type": "Theft",
             "calls": 685,
-            "share": 31.727651690597497
+            "share": 31.757070004636066
           },
           {
             "type": "Fraud",
-            "calls": 484,
-            "share": 22.417786012042612
+            "calls": 483,
+            "share": 22.39221140472879
           },
           {
             "type": "Administrative / Lost or Found Property",
             "calls": 270,
-            "share": 12.505789717461788
+            "share": 12.517385257301807
           },
           {
             "type": "Vehicle Theft",
             "calls": 267,
-            "share": 12.366836498378879
+            "share": 12.378303198887343
           },
           {
             "type": "Follow Up / Supplemental",
             "calls": 247,
-            "share": 11.44048170449282
+            "share": 11.451089476124245
           },
           {
             "type": "Vandalism",
-            "calls": 151,
-            "share": 6.993978693839741
+            "calls": 150,
+            "share": 6.954102920723226
           },
           {
             "type": "Harassment / Threats / Stalking",
             "calls": 53,
-            "share": 2.454840203798055
+            "share": 2.457116365322207
           },
           {
             "type": "Assault",
             "calls": 2,
-            "share": 0.09263547938860583
+            "share": 0.09272137227630968
           }
         ],
         "demand_profile": {
@@ -12706,15 +12706,15 @@
           "patrol_estimate_calls": 8243,
           "tru_calls_per_day": 7.25,
           "patrol_estimate_calls_per_day": 89.59782608695652,
-          "event_reports_total": 1510,
-          "tru_event_reports": 392,
-          "patrol_estimate_event_reports": 1118,
+          "event_reports_total": 1515,
+          "tru_event_reports": 394,
+          "patrol_estimate_event_reports": 1121,
           "tru_share_of_total_calls": 7.4859708193041525,
-          "tru_share_of_event_reports": 25.96026490066225,
-          "tru_event_report_conversion": 58.77061469265368,
-          "patrol_estimate_event_report_conversion": 13.563023171175542,
-          "tru_calls_without_event_report": 275,
-          "tru_calls_without_event_report_share": 41.22938530734633,
+          "tru_share_of_event_reports": 26.00660066006601,
+          "tru_event_report_conversion": 59.070464767616194,
+          "patrol_estimate_event_report_conversion": 13.599417687735048,
+          "tru_calls_without_event_report": 273,
+          "tru_calls_without_event_report_share": 40.929535232383806,
           "tru_timing": {
             "valid_count": 667,
             "coverage_share": 100,
@@ -12727,15 +12727,15 @@
             "over_4_hours_share": 5.247376311844078
           },
           "patrol_estimate_report_call_timing": {
-            "valid_count": 1115,
+            "valid_count": 1118,
             "coverage_share": 100,
-            "average_seconds": 6341.600896860987,
-            "median_seconds": 4897,
-            "p90_seconds": 11877.400000000001,
-            "over_1_hour_share": 68.5201793721973,
-            "over_2_hours_share": 29.86547085201794,
-            "over_3_hours_share": 12.645739910313903,
-            "over_4_hours_share": 6.547085201793721
+            "average_seconds": 6365.27191413238,
+            "median_seconds": 4898.5,
+            "p90_seconds": 11892.900000000001,
+            "over_1_hour_share": 68.6046511627907,
+            "over_2_hours_share": 29.964221824686945,
+            "over_3_hours_share": 12.701252236135957,
+            "over_4_hours_share": 6.618962432915922
           },
           "routing_outcomes": {
             "remained_tru": 658,
@@ -12783,37 +12783,37 @@
             {
               "type": "Theft",
               "calls": 74,
-              "share": 26.90909090909091
+              "share": 27.106227106227106
             },
             {
               "type": "Fraud",
-              "calls": 66,
-              "share": 24
+              "calls": 65,
+              "share": 23.809523809523807
             },
             {
               "type": "Administrative / Lost or Found Property",
               "calls": 42,
-              "share": 15.272727272727273
+              "share": 15.384615384615385
             },
             {
               "type": "Vehicle Theft",
               "calls": 38,
-              "share": 13.818181818181818
+              "share": 13.91941391941392
             },
             {
               "type": "Follow Up / Supplemental",
               "calls": 28,
-              "share": 10.181818181818182
+              "share": 10.256410256410255
             },
             {
               "type": "Vandalism",
-              "calls": 22,
-              "share": 8
+              "calls": 21,
+              "share": 7.6923076923076925
             },
             {
               "type": "Harassment / Threats / Stalking",
               "calls": 5,
-              "share": 1.8181818181818181
+              "share": 1.8315018315018317
             }
           ],
           "demand_profile": {
@@ -12987,13 +12987,13 @@
         "patrol_estimate_calls": 44941,
         "tru_calls_per_day": 4.260273972602739,
         "patrol_estimate_calls_per_day": 61.56301369863014,
-        "event_reports_total": 9519,
+        "event_reports_total": 9523,
         "tru_event_reports": 1883,
-        "patrol_estimate_event_reports": 7636,
+        "patrol_estimate_event_reports": 7640,
         "tru_share_of_total_calls": 6.472289858691807,
-        "tru_share_of_event_reports": 19.7814896522744,
+        "tru_share_of_event_reports": 19.773180720361232,
         "tru_event_report_conversion": 60.546623794212216,
-        "patrol_estimate_event_report_conversion": 16.99116619567878,
+        "patrol_estimate_event_report_conversion": 17.000066754188826,
         "tru_calls_without_event_report": 1227,
         "tru_calls_without_event_report_share": 39.453376205787784,
         "tru_timing": {
@@ -13008,15 +13008,15 @@
           "over_4_hours_share": 9.029345372460497
         },
         "patrol_estimate_report_call_timing": {
-          "valid_count": 7628,
+          "valid_count": 7631,
           "coverage_share": 100,
-          "average_seconds": 6157.07590456214,
-          "median_seconds": 4731.5,
-          "p90_seconds": 11830.900000000001,
-          "over_1_hour_share": 65.45621394861038,
-          "over_2_hours_share": 27.700576822233874,
-          "over_3_hours_share": 12.480335605663345,
-          "over_4_hours_share": 5.807551127425276
+          "average_seconds": 6156.096972873805,
+          "median_seconds": 4732,
+          "p90_seconds": 11830,
+          "over_1_hour_share": 65.45668981784824,
+          "over_2_hours_share": 27.689686803826497,
+          "over_3_hours_share": 12.475429170488797,
+          "over_4_hours_share": 5.805267985847202
         },
         "routing_outcomes": {
           "remained_tru": 3068,
@@ -15314,13 +15314,13 @@
           "patrol_estimate_calls": 5696,
           "tru_calls_per_day": 4.380434782608695,
           "patrol_estimate_calls_per_day": 61.91304347826087,
-          "event_reports_total": 1125,
+          "event_reports_total": 1129,
           "tru_event_reports": 247,
-          "patrol_estimate_event_reports": 878,
+          "patrol_estimate_event_reports": 882,
           "tru_share_of_total_calls": 6.6076405968191505,
-          "tru_share_of_event_reports": 21.955555555555556,
+          "tru_share_of_event_reports": 21.87776793622675,
           "tru_event_report_conversion": 61.29032258064516,
-          "patrol_estimate_event_report_conversion": 15.41432584269663,
+          "patrol_estimate_event_report_conversion": 15.484550561797752,
           "tru_calls_without_event_report": 156,
           "tru_calls_without_event_report_share": 38.70967741935484,
           "tru_timing": {
@@ -15335,15 +15335,15 @@
             "over_4_hours_share": 4.962779156327544
           },
           "patrol_estimate_report_call_timing": {
-            "valid_count": 878,
+            "valid_count": 881,
             "coverage_share": 100,
-            "average_seconds": 6222.486332574032,
-            "median_seconds": 4746,
-            "p90_seconds": 11932.100000000004,
-            "over_1_hour_share": 66.05922551252847,
-            "over_2_hours_share": 29.6127562642369,
-            "over_3_hours_share": 13.325740318906606,
-            "over_4_hours_share": 5.5808656036446465
+            "average_seconds": 6213.784335981839,
+            "median_seconds": 4747,
+            "p90_seconds": 11918,
+            "over_1_hour_share": 66.06129398410897,
+            "over_2_hours_share": 29.511918274687854,
+            "over_3_hours_share": 13.280363223609534,
+            "over_4_hours_share": 5.561861520998865
           },
           "routing_outcomes": {
             "remained_tru": 400,
@@ -15605,13 +15605,13 @@
         "patrol_estimate_calls": 60395,
         "tru_calls_per_day": 6.227397260273973,
         "patrol_estimate_calls_per_day": 82.73287671232876,
-        "event_reports_total": 11305,
+        "event_reports_total": 11306,
         "tru_event_reports": 2772,
-        "patrol_estimate_event_reports": 8533,
+        "patrol_estimate_event_reports": 8534,
         "tru_share_of_total_calls": 7.000200181703392,
-        "tru_share_of_event_reports": 24.52012383900929,
+        "tru_share_of_event_reports": 24.517955068105433,
         "tru_event_report_conversion": 60.97668279806423,
-        "patrol_estimate_event_report_conversion": 14.12865303419157,
+        "patrol_estimate_event_report_conversion": 14.130308800397383,
         "tru_calls_without_event_report": 1774,
         "tru_calls_without_event_report_share": 39.02331720193577,
         "tru_timing": {
@@ -15626,15 +15626,15 @@
           "over_4_hours_share": 8.111086621115273
         },
         "patrol_estimate_report_call_timing": {
-          "valid_count": 8521,
+          "valid_count": 8522,
           "coverage_share": 100,
-          "average_seconds": 6002.782185189531,
+          "average_seconds": 6002.4542360948135,
           "median_seconds": 4589,
-          "p90_seconds": 11358,
-          "over_1_hour_share": 64.45252904588664,
-          "over_2_hours_share": 25.759887337166997,
-          "over_3_hours_share": 11.348433282478583,
-          "over_4_hours_share": 5.374955991080859
+          "p90_seconds": 11357.000000000005,
+          "over_1_hour_share": 64.44496597042948,
+          "over_2_hours_share": 25.75686458577799,
+          "over_3_hours_share": 11.347101619338183,
+          "over_4_hours_share": 5.374325275756864
         },
         "routing_outcomes": {
           "remained_tru": 4479,
@@ -17932,13 +17932,13 @@
           "patrol_estimate_calls": 7699,
           "tru_calls_per_day": 6.543478260869565,
           "patrol_estimate_calls_per_day": 83.68478260869566,
-          "event_reports_total": 1408,
+          "event_reports_total": 1409,
           "tru_event_reports": 353,
-          "patrol_estimate_event_reports": 1055,
+          "patrol_estimate_event_reports": 1056,
           "tru_share_of_total_calls": 7.252138296590773,
-          "tru_share_of_event_reports": 25.07102272727273,
+          "tru_share_of_event_reports": 25.05322924059617,
           "tru_event_report_conversion": 58.63787375415283,
-          "patrol_estimate_event_report_conversion": 13.703078321859982,
+          "patrol_estimate_event_report_conversion": 13.716067021691128,
           "tru_calls_without_event_report": 249,
           "tru_calls_without_event_report_share": 41.36212624584717,
           "tru_timing": {
@@ -17953,15 +17953,15 @@
             "over_4_hours_share": 5.324459234608985
           },
           "patrol_estimate_report_call_timing": {
-            "valid_count": 1054,
+            "valid_count": 1055,
             "coverage_share": 100,
-            "average_seconds": 6118.648956356737,
-            "median_seconds": 4733.5,
-            "p90_seconds": 11149.500000000002,
-            "over_1_hour_share": 64.80075901328273,
-            "over_2_hours_share": 26.56546489563567,
-            "over_3_hours_share": 11.005692599620494,
-            "over_4_hours_share": 5.407969639468691
+            "average_seconds": 6115.8900473933645,
+            "median_seconds": 4733,
+            "p90_seconds": 11147,
+            "over_1_hour_share": 64.739336492891,
+            "over_2_hours_share": 26.540284360189574,
+            "over_3_hours_share": 10.995260663507109,
+            "over_4_hours_share": 5.402843601895735
           },
           "routing_outcomes": {
             "remained_tru": 593,
@@ -20178,7 +20178,7 @@
       "tru_calls": 3433,
       "tru_calls_per_day": 4.7027397260273975,
       "tru_event_reports": 1997,
-      "tru_share_of_event_reports": 18.04626784746069,
+      "tru_share_of_event_reports": 18.044637209722598,
       "tru_event_report_conversion": 58.17069618409554,
       "median_cad_seconds": 4850,
       "p90_cad_seconds": 13178.000000000002
@@ -20200,7 +20200,7 @@
       "tru_calls": 7542,
       "tru_calls_per_day": 10.331506849315069,
       "tru_event_reports": 4804,
-      "tru_share_of_event_reports": 30.368544155762056,
+      "tru_share_of_event_reports": 30.366624525916563,
       "tru_event_report_conversion": 63.69663219305224,
       "median_cad_seconds": 4863,
       "p90_cad_seconds": 13001.4
@@ -20210,9 +20210,9 @@
       "total_cfs": 72867,
       "tru_calls": 5532,
       "tru_calls_per_day": 7.578082191780822,
-      "tru_event_reports": 3373,
-      "tru_share_of_event_reports": 25.72845156369184,
-      "tru_event_report_conversion": 60.97252349963846,
+      "tru_event_reports": 3375,
+      "tru_share_of_event_reports": 25.73389248951582,
+      "tru_event_report_conversion": 61.00867678958786,
       "median_cad_seconds": 4966,
       "p90_cad_seconds": 13398.800000000003
     },
@@ -20222,7 +20222,7 @@
       "tru_calls": 3110,
       "tru_calls_per_day": 4.260273972602739,
       "tru_event_reports": 1883,
-      "tru_share_of_event_reports": 19.7814896522744,
+      "tru_share_of_event_reports": 19.773180720361232,
       "tru_event_report_conversion": 60.546623794212216,
       "median_cad_seconds": 5043,
       "p90_cad_seconds": 13963
@@ -20233,7 +20233,7 @@
       "tru_calls": 4546,
       "tru_calls_per_day": 6.227397260273973,
       "tru_event_reports": 2772,
-      "tru_share_of_event_reports": 24.52012383900929,
+      "tru_share_of_event_reports": 24.517955068105433,
       "tru_event_report_conversion": 60.97668279806423,
       "median_cad_seconds": 4825,
       "p90_cad_seconds": 12836
